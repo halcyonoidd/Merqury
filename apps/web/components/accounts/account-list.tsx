@@ -396,7 +396,7 @@ export function AccountList({
                         setError("");
                         setEditingAccount(account);
                       }}
-                      className="border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-raised)] hover:text-white"
+                      className="border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)]"
                     >
                       Edit
                     </button>
@@ -461,7 +461,7 @@ export function AccountList({
 
               <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
                 Are you sure you want to archive{" "}
-                <span className="font-semibold text-white">
+                <span className="font-semibold text-[var(--text-primary)]">
                   {archivingAccount.name}
                 </span>
                 ?
@@ -503,7 +503,7 @@ export function AccountList({
                 type="button"
                 disabled={isArchiving}
                 onClick={handleArchiveAccount}
-                className="bg-[var(--danger)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="bg-[var(--danger)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isArchiving ? "Archiving..." : "Archive Account"}
               </button>
@@ -553,7 +553,7 @@ export function AccountList({
                   setEditingAccount(null);
                   setError("");
                 }}
-                className="text-xl text-[var(--text-muted)] hover:text-white"
+                className="text-xl text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 aria-label="Close modal"
               >
                 ×
@@ -676,7 +676,7 @@ export function AccountList({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isSubmitting ? "Saving..." : "Save Changes"}
                 </button>
@@ -727,7 +727,7 @@ export function AccountList({
                   setIsModalOpen(false);
                   setError("");
                 }}
-                className="text-xl text-[var(--text-muted)] hover:text-white"
+                className="text-xl text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 aria-label="Close modal"
               >
                 ×
@@ -851,7 +851,7 @@ export function AccountList({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isSubmitting ? "Creating..." : "Create Account"}
                 </button>

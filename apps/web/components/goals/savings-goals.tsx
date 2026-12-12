@@ -273,7 +273,7 @@ export function SavingsGoals({
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center justify-center gap-2 border border-[var(--border)] bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+            className="inline-flex items-center justify-center gap-2 border border-[var(--border)] bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90"
           >
             <Plus size={16} aria-hidden="true" /> New Goal
           </button>
@@ -580,7 +580,7 @@ export function SavingsGoals({
                 type="button"
                 disabled={isArchiving}
                 onClick={confirmArchive}
-                className="bg-[var(--danger)] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                className="bg-[var(--danger)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] disabled:opacity-50"
               >
                 {isArchiving ? "Archiving..." : "Archive Goal"}
               </button>
@@ -760,7 +760,7 @@ function GoalForm({
             <button
               type="submit"
               disabled={saving}
-              className="bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+              className="bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] disabled:opacity-50"
             >
               {saving ? "Saving..." : goal ? "Save changes" : "Create goal"}
             </button>
@@ -1061,7 +1061,7 @@ function GoalDetails({
                         goal.progressPercentage >= 100 &&
                         false)
                     }
-                    className="inline-flex w-full items-center justify-center gap-2 bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] disabled:opacity-50"
                   >
                     {saving ? (
                       <LoaderCircle size={15} className="animate-spin" />
@@ -1165,7 +1165,7 @@ function GoalDetails({
               type="button"
               onClick={onEdit}
               disabled={goal.status === "ARCHIVED"}
-              className="inline-flex items-center gap-2 bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="inline-flex items-center gap-2 bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--primary-foreground)] disabled:opacity-50"
             >
               <Pencil size={14} />
               Edit goal

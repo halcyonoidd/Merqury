@@ -170,7 +170,7 @@ export function TransactionForm({
             onClick={onClose}
             disabled={loading}
             aria-label="Close form"
-            className="text-lg text-[var(--text-muted)] hover:text-white"
+            className="text-lg text-[var(--text-muted)] hover:text-[var(--text-primary)]"
           >
             ×
           </button>
@@ -188,7 +188,7 @@ export function TransactionForm({
                   className={`h-10 border text-xs font-medium transition ${
                     type === item
                       ? "border-[var(--primary)] bg-[var(--surface-raised)] text-[var(--text-primary)]"
-                      : "border-[var(--border)] text-[var(--text-muted)] hover:text-white"
+                      : "border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {item === "INCOME"
@@ -330,7 +330,7 @@ export function TransactionForm({
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="h-10 border border-[var(--border)] px-4 text-sm text-[var(--text-secondary)] hover:text-white"
+              className="h-10 border border-[var(--border)] px-4 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             >
               Cancel
             </button>

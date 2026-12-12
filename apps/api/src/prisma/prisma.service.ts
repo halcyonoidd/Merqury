@@ -31,7 +31,7 @@ export class PrismaService
 
   async onModuleInit() {
     await this.$connect();
-    console.log('Finora database connected successfully');
+    console.log('MERQURY database connected successfully');
   }
 
   async onModuleDestroy() {

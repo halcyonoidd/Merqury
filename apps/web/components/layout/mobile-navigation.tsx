@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { manageNavigation, primaryNavigation } from "./navigation";
+import { BrandLockup } from "@/components/brand/brand-lockup";
 
 export function MobileNavigation({ currentPage }: { currentPage: string }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -75,12 +76,12 @@ export function MobileNavigation({ currentPage }: { currentPage: string }) {
             id="mobile-navigation-dialog"
             role="dialog"
             aria-modal="true"
-            aria-label="Finora navigation"
+            aria-label="MERQURY navigation"
             className="flex h-full max-h-dvh w-full max-w-[320px] flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--sidebar)] shadow-2xl"
           >
             <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-[var(--border)] px-5">
-              <Link href="/" onClick={closeMenu} className="text-lg font-semibold">
-                finora<span className="text-[var(--primary)]">.</span>
+              <Link href="/" onClick={closeMenu} aria-label="MERQURY home">
+                <BrandLockup />
               </Link>
               <button
                 ref={closeRef}

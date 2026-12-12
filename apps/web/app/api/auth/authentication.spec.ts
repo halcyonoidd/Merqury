@@ -7,7 +7,7 @@ import { POST as logout } from "./logout/route";
 
 const user = {
   id: "user-1",
-  name: "Finora User",
+  name: "MERQURY User",
   email: "user@example.com",
   preferredCurrency: "IDR",
   locale: "en",
@@ -16,11 +16,11 @@ const user = {
 };
 
 function makeAuthRequest() {
-  return new NextRequest("https://finora.example/api/auth/register", {
+  return new NextRequest("https://merqury.example/api/auth/register", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      name: "Finora User",
+      name: "MERQURY User",
       email: user.email,
       password: "StrongPass123",
       preferredCurrency: "IDR",
@@ -35,7 +35,7 @@ describe("authentication routes", () => {
   });
 
   it("stores the returned JWT in a secure HTTP-only cookie and omits it from JSON", async () => {
-    vi.stubEnv("FINORA_API_URL", "https://finora-api.example/");
+    vi.stubEnv("FINORA_API_URL", "https://merqury-api.example/");
     vi.stubEnv("NODE_ENV", "production");
     const fetchMock = vi
       .fn()
@@ -55,7 +55,7 @@ describe("authentication routes", () => {
     const setCookie = response.headers.get("set-cookie") ?? "";
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://finora-api.example/auth/register",
+      "https://merqury-api.example/auth/register",
       expect.objectContaining({ method: "POST", cache: "no-store" }),
     );
     expect(response.status).toBe(200);
@@ -72,7 +72,7 @@ describe("authentication routes", () => {
   });
 
   it("returns duplicate email conflicts without setting a session cookie", async () => {
-    vi.stubEnv("FINORA_API_URL", "https://finora-api.example");
+    vi.stubEnv("FINORA_API_URL", "https://merqury-api.example");
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
@@ -100,7 +100,7 @@ describe("authentication routes", () => {
 
   it("expires the same secure cookie and redirects after logout", async () => {
     vi.stubEnv("NODE_ENV", "production");
-    const request = new NextRequest("https://finora.example/api/auth/logout", {
+    const request = new NextRequest("https://merqury.example/api/auth/logout", {
       method: "POST",
     });
 
@@ -109,7 +109,7 @@ describe("authentication routes", () => {
 
     expect(response.status).toBe(303);
     expect(response.headers.get("location")).toBe(
-      "https://finora.example/login?loggedOut=1",
+      "https://merqury.example/login?loggedOut=1",
     );
     expect(setCookie).toContain("finora_access_token=");
     expect(setCookie).toContain("HttpOnly");

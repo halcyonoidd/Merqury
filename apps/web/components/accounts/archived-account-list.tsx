@@ -125,7 +125,7 @@ export function ArchivedAccountList({
 
           <Link
             href="/accounts"
-            className="inline-flex items-center justify-center border border-[var(--border)] px-4 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-raised)] hover:text-white"
+            className="inline-flex items-center justify-center border border-[var(--border)] px-4 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)]"
           >
             Back to Accounts
           </Link>
@@ -267,7 +267,7 @@ export function ArchivedAccountList({
 
               <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
                 Are you sure you want to restore{" "}
-                <span className="font-semibold text-white">
+                <span className="font-semibold text-[var(--text-primary)]">
                   {restoringAccount.name}
                 </span>
                 ?
@@ -308,7 +308,7 @@ export function ArchivedAccountList({
                 type="button"
                 disabled={isRestoring}
                 onClick={handleRestoreAccount}
-                className="bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isRestoring ? "Restoring..." : "Restore Account"}
               </button>

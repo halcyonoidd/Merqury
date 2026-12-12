@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BrandLockup } from "@/components/brand/brand-lockup";
 
 export function AuthFrame({
   title,
@@ -15,11 +16,12 @@ export function AuthFrame({
     <main className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-6 sm:py-12">
       <div className="w-full max-w-[420px]">
         <div className="mb-8 sm:mb-10">
-          <p className="text-[22px] font-semibold tracking-[-1px]">
-            finora<span className="text-[var(--primary)]">.</span>
+          <BrandLockup />
+          <p className="mt-5 text-sm font-medium text-[var(--text-primary)]">
+            Your money, in perspective.
           </p>
-          <p className="mt-2 text-sm text-[var(--text-muted)]">
-            Personal finance, thoughtfully managed.
+          <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
+            A smarter way to understand, manage, and plan your finances.
           </p>
         </div>
 
@@ -35,7 +37,7 @@ export function AuthFrame({
         </section>
 
         <p className="mt-6 text-center text-xs text-[var(--text-muted)]">
-          Your finances. One clear picture.
+          Financial clarity for everyday decisions.
         </p>
       </div>
     </main>

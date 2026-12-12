@@ -342,8 +342,8 @@ export function CategoryList({
                   aria-pressed={filter === item.value}
                   className={`px-4 py-2 text-xs font-medium transition ${
                     filter === item.value
-                      ? "bg-[var(--surface-raised)] text-white"
-                      : "text-[var(--text-muted)] hover:text-white"
+                      ? "bg-[var(--surface-raised)] text-[var(--text-primary)]"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {item.label}
@@ -421,7 +421,7 @@ export function CategoryList({
                       <button
                         type="button"
                         onClick={() => openEditModal(category)}
-                        className="border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-raised)] hover:text-white"
+                        className="border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)]"
                       >
                         Edit
                       </button>
@@ -524,7 +524,7 @@ export function CategoryList({
                 type="button"
                 disabled={isSubmitting}
                 onClick={closeFormModal}
-                className="text-xl text-[var(--text-muted)] hover:text-white disabled:opacity-50"
+                className="text-xl text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-50"
                 aria-label="Close modal"
               >
                 ×
@@ -661,7 +661,7 @@ export function CategoryList({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isSubmitting
                     ? "Saving..."
@@ -704,7 +704,7 @@ export function CategoryList({
 
               <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
                 Are you sure you want to delete{" "}
-                <span className="font-semibold text-white">
+                <span className="font-semibold text-[var(--text-primary)]">
                   {deletingCategory.name}
                 </span>
                 ?
@@ -744,7 +744,7 @@ export function CategoryList({
                 type="button"
                 disabled={isDeleting}
                 onClick={handleDeleteCategory}
-                className="bg-[var(--danger)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="bg-[var(--danger)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isDeleting ? "Deleting..." : "Delete Category"}
               </button>

@@ -193,11 +193,11 @@ export function SettingsPanel({
             Your workspace
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-[-0.8px] sm:text-[28px]">
-            Make Finora yours.
+            Make MERQURY yours.
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--text-secondary)]">
             Your financial records stay as they were. These settings only change
-            your account details and how Finora looks and feels.
+            your account details and how MERQURY looks and feels.
           </p>
         </section>
 
@@ -407,7 +407,7 @@ export function SettingsPanel({
                   Appearance
                 </h3>
                 <p className="mt-1 text-sm text-[var(--text-muted)]">
-                  Keep Finora comfortable across your devices and lighting.
+                  Keep MERQURY comfortable across your devices and lighting.
                 </p>
               </div>
               <form
@@ -587,7 +587,7 @@ export function SettingsPanel({
                     Account
                   </h3>
                   <p className="mt-1 text-sm text-[var(--text-muted)]">
-                    Sign out of this Finora session.
+                    Sign out of this MERQURY session.
                   </p>
                 </div>
                 <LogoutButton />

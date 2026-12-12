@@ -151,7 +151,7 @@ export function EditTransactionForm({
             onClick={onClose}
             disabled={loading}
             aria-label="Close form"
-            className="text-lg text-[var(--text-muted)] hover:text-white"
+            className="text-lg text-[var(--text-muted)] hover:text-[var(--text-primary)]"
           >
             ×
           </button>

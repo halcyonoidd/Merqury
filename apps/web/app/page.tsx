@@ -32,7 +32,7 @@ async function DashboardContent() {
   }
 
   if (!response.ok) {
-    throw new Error("Unable to load Finora dashboard.");
+    throw new Error("Unable to load the MERQURY dashboard.");
   }
 
   const dashboardData = await response.json();

@@ -11,7 +11,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to your Finora account.",
+  description: "Sign in to your MERQURY account.",
 };
 
 type LoginPageProps = {

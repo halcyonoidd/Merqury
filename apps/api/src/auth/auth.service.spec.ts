@@ -24,7 +24,7 @@ describe('AuthService', () => {
 
   const user = {
     id: 'user-1',
-    name: 'Finora User',
+    name: 'MERQURY User',
     email: 'user@example.com',
     passwordHash: 'argon2id-hash',
     preferredCurrency: 'USD',
@@ -52,7 +52,7 @@ describe('AuthService', () => {
     jwtService.signAsync.mockResolvedValue('signed-jwt');
 
     const result = await service.register({
-      name: '  Finora User  ',
+      name: '  MERQURY User  ',
       email: ' USER@EXAMPLE.COM ',
       password: 'StrongPass123',
       preferredCurrency: 'USD',
@@ -66,7 +66,7 @@ describe('AuthService', () => {
     });
     expect(prisma.user.create).toHaveBeenCalledWith({
       data: {
-        name: 'Finora User',
+        name: 'MERQURY User',
         email: 'user@example.com',
         passwordHash: 'argon2id-hash',
         preferredCurrency: 'USD',
@@ -77,7 +77,7 @@ describe('AuthService', () => {
       tokenType: 'Bearer',
       user: {
         id: 'user-1',
-        name: 'Finora User',
+        name: 'MERQURY User',
         email: 'user@example.com',
         preferredCurrency: 'USD',
         appearanceTheme: 'system',
@@ -108,7 +108,7 @@ describe('AuthService', () => {
 
     await expect(
       service.register({
-        name: 'Finora User',
+        name: 'MERQURY User',
         email: 'user@example.com',
         password: 'StrongPass123',
       }),

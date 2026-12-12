@@ -13,7 +13,7 @@ describe('SettingsService', () => {
 
   const userSettings = {
     id: 'user-1',
-    name: 'Finora User',
+    name: 'MERQURY User',
     email: 'user@example.com',
     preferredCurrency: 'IDR',
     locale: 'en',

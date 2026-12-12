@@ -25,7 +25,7 @@ async function bootstrap() {
 
   await app.listen(port, '0.0.0.0');
 
-  console.log(`Finora API running on port ${port}`);
+  console.log(`MERQURY API running on port ${port}`);
 }
 
 void bootstrap();

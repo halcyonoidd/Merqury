@@ -22,12 +22,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Finora",
-    template: "%s | Finora",
+    default: "MERQURY",
+    template: "%s | MERQURY",
   },
   description:
-    "A clear and thoughtful way to manage your personal finances.",
-  applicationName: "Finora",
+    "A smarter way to understand, manage, and plan your finances.",
+  applicationName: "MERQURY",
 };
 
 async function ThemeBoundary({ children }: { children: ReactNode }) {

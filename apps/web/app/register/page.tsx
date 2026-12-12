@@ -11,7 +11,7 @@ import { PageLoading } from "@/components/layout/page-loading";
 
 export const metadata: Metadata = {
   title: "Create account",
-  description: "Create your Finora account.",
+  description: "Create your MERQURY account.",
 };
 
 async function RegisterPageContent() {

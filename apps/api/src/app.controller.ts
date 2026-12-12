@@ -22,7 +22,7 @@ export class AppController {
     return {
       status: 'ok',
       database: 'connected',
-      message: 'Finora is successfully connected to PostgreSQL',
+      message: 'MERQURY is successfully connected to PostgreSQL',
     };
   }
 }

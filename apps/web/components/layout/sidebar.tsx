@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLockup } from "@/components/brand/brand-lockup";
 import { primaryNavigation, manageNavigation } from "./navigation";
 
 function NavigationLinks({
@@ -47,8 +48,8 @@ export function Sidebar({ currentPage = "overview" }: { currentPage?: string }) 
   return (
     <aside className="hidden h-dvh w-[248px] shrink-0 flex-col border-r border-[var(--border)] bg-[var(--sidebar)] lg:flex">
       <div className="flex h-[76px] shrink-0 items-center border-b border-[var(--border)] px-7">
-        <Link href="/" className="text-[19px] font-semibold tracking-[-0.7px]">
-          finora<span className="text-[var(--primary)]">.</span>
+        <Link href="/" aria-label="MERQURY home">
+          <BrandLockup />
         </Link>
       </div>
 
@@ -69,7 +70,7 @@ export function Sidebar({ currentPage = "overview" }: { currentPage?: string }) 
           Personal Workspace
         </p>
         <p className="mt-1 text-[11px] text-[var(--text-muted)]">
-          Finora Personal
+          MERQURY Personal
         </p>
       </div>
     </aside>

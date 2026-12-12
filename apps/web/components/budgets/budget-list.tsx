@@ -529,7 +529,7 @@ export function BudgetList({
                         type="button"
                         onClick={() => openEditForm(budget)}
                         aria-label={"Edit " + budget.category.name + " budget"}
-                        className="border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-raised)] hover:text-white"
+                        className="border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)]"
                       >
                         Edit
                       </button>
@@ -583,7 +583,7 @@ export function BudgetList({
                 disabled={isSubmitting}
                 onClick={closeForm}
                 aria-label="Close budget form"
-                className="text-xl text-[var(--text-muted)] hover:text-white disabled:opacity-50"
+                className="text-xl text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-50"
               >
                 ×
               </button>
@@ -718,7 +718,7 @@ export function BudgetList({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isSubmitting
                       ? "Saving..."
@@ -790,7 +790,7 @@ export function BudgetList({
                 type="button"
                 disabled={isDeleting}
                 onClick={handleDelete}
-                className="bg-[var(--danger)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="bg-[var(--danger)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isDeleting ? "Deleting..." : "Delete Budget"}
               </button>

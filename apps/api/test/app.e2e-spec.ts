@@ -27,7 +27,7 @@ describe('AppController (e2e)', () => {
     return request(app.getHttpServer())
       .get('/')
       .expect(200)
-      .expect('Hello World!');
+      .expect('MERQURY API is running.');
   });
 
   it('validates an empty registration payload before accessing persistence', () => {
@@ -41,7 +41,7 @@ describe('AppController (e2e)', () => {
     return request(app.getHttpServer())
       .post('/auth/register')
       .send({
-        name: 'Finora User',
+        name: 'MERQURY User',
         email: 'not-an-email',
         password: 'StrongPass123',
       })
