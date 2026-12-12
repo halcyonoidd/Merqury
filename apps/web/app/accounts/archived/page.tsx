@@ -5,6 +5,7 @@ import { io } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { ArchivedAccountList } from "@/components/accounts/archived-account-list";
+import { PageLoading } from "@/components/layout/page-loading";
 
 type Account = {
   id: string;
@@ -56,13 +57,7 @@ async function ArchivedAccountsContent() {
 export default function ArchivedAccountsPage() {
   return (
     <Suspense
-      fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[var(--background)]">
-          <p className="text-sm text-[var(--text-secondary)]">
-            Loading archived accounts...
-          </p>
-        </main>
-      }
+      fallback={<PageLoading label="Loading archived accounts..." />}
     >
       <ArchivedAccountsContent />
     </Suspense>

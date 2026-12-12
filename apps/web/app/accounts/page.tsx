@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { io } from "next/cache";
 
 import { AccountList } from "@/components/accounts/account-list";
+import { PageLoading } from "@/components/layout/page-loading";
 
 type Account = {
   id: string;
@@ -49,20 +50,23 @@ async function AccountsContent() {
     Authorization: `Bearer ${token}`,
   };
 
-  const accountResponse = await fetch(`${apiUrl}/accounts`, {
-    headers,
-    cache: "no-store",
-  });
+  const [accountResponse, profileResponse] = await Promise.all([
+    fetch(`${apiUrl}/accounts`, { headers, cache: "no-store" }),
+    fetch(`${apiUrl}/auth/me`, { headers, cache: "no-store" }),
+  ]);
 
-  if (accountResponse.status === 401) {
+  if (accountResponse.status === 401 || profileResponse.status === 401) {
     redirect("/login");
   }
 
-  if (!accountResponse.ok) {
+  if (!accountResponse.ok || !profileResponse.ok) {
     throw new Error("Unable to load accounts.");
   }
 
-  const accounts: Account[] = await accountResponse.json();
+  const [accounts, profile] = await Promise.all([
+    accountResponse.json() as Promise<Account[]>,
+    profileResponse.json() as Promise<{ preferredCurrency: "IDR" | "USD" }>,
+  ]);
 
   const balanceResponses = await Promise.all(
     accounts.map((account) =>
@@ -97,19 +101,23 @@ async function AccountsContent() {
     balance: balanceMap.get(account.id)?.balance ?? account.initialBalance,
   }));
 
-  return <AccountList accounts={accountsWithBalances} />;
+  return (
+    <AccountList
+      key={accountsWithBalances
+        .map((account) =>
+          [account.id, account.updatedAt, account.balance].join(":"),
+        )
+        .join("|")}
+      accounts={accountsWithBalances}
+      preferredCurrency={profile.preferredCurrency}
+    />
+  );
 }
 
 export default function AccountsPage() {
   return (
     <Suspense
-      fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[var(--background)]">
-          <p className="text-sm text-[var(--text-secondary)]">
-            Loading accounts...
-          </p>
-        </main>
-      }
+      fallback={<PageLoading label="Loading accounts..." />}
     >
       <AccountsContent />
     </Suspense>

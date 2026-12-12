@@ -11,6 +11,7 @@ import { TransactionsModule } from './transactions/transactions.module.js';
 import { BudgetsModule } from './budgets/budgets.module.js';
 import { SavingsGoalsModule } from './savings-goals/savings-goals.module.js';
 import { DashboardModule } from './dashboard/dashboard.module.js';
+import { SettingsModule } from './settings/settings.module.js';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { DashboardModule } from './dashboard/dashboard.module.js';
     TransactionsModule,
     BudgetsModule,
     SavingsGoalsModule,
+    SettingsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

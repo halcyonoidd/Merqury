@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { AuthFrame } from "@/components/auth/auth-frame";
 import { LoginForm } from "./login-form";
 import { getAuthenticatedUser } from "@/lib/authentication";
+import { PageLoading } from "@/components/layout/page-loading";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -51,11 +52,7 @@ async function LoginPageContent({ searchParams }: LoginPageProps) {
 export default function LoginPage(props: LoginPageProps) {
   return (
     <Suspense
-      fallback={
-        <main className="flex min-h-screen items-center justify-center text-sm text-[var(--text-muted)]">
-          Loading sign in...
-        </main>
-      }
+      fallback={<PageLoading label="Loading sign in..." />}
     >
       <LoginPageContent searchParams={props.searchParams} />
     </Suspense>

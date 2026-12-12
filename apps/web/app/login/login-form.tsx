@@ -1,14 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 
 export function LoginForm({
   successMessage = "",
 }: {
   successMessage?: string;
 }) {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -109,7 +107,7 @@ export function LoginForm({
       <button
         type="submit"
         disabled={loading}
-        className="h-11 w-full rounded-md bg-[var(--primary)] px-4 text-sm font-semibold text-[#06251b] transition hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="h-11 w-full rounded-md bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-foreground)] transition hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "Signing in..." : "Sign in"}
       </button>

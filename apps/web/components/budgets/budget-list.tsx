@@ -33,6 +33,7 @@ type Props = {
   categories: Category[];
   currencies: string[];
   initialMonth: string;
+  preferredCurrency: string;
 };
 
 const CATEGORY_ICONS = {
@@ -97,6 +98,7 @@ export function BudgetList({
   categories,
   currencies,
   initialMonth,
+  preferredCurrency,
 }: Props) {
   const [budgets, setBudgets] = useState(initialBudgets);
   const [month, setMonth] = useState(initialMonth);
@@ -318,7 +320,7 @@ export function BudgetList({
           </button>
         </section>
 
-        <section className="flex flex-col justify-between gap-4 border border-[var(--border)] bg-[var(--surface)] p-5 sm:flex-row sm:items-end">
+        <section className="flex flex-col justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:flex-row sm:items-end">
           <div>
             <label
               htmlFor="budget-month"
@@ -353,7 +355,7 @@ export function BudgetList({
             {summaries.map(([currency, summary]) => (
               <div
                 key={currency}
-                className="border border-[var(--border)] bg-[var(--surface)] p-5"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
               >
                 <div className="mb-5 flex items-center justify-between">
                   <h3 className="text-xs font-semibold uppercase tracking-[1.2px] text-[var(--text-muted)]">
@@ -496,7 +498,7 @@ export function BudgetList({
                         className="h-2 overflow-hidden bg-[var(--surface-raised)]"
                       >
                         <div
-                          className="h-full transition-all"
+                          className="h-full transition-[width] duration-300 motion-reduce:transition-none"
                           style={{
                             width: progress + "%",
                             backgroundColor: categoryColor,
@@ -565,7 +567,7 @@ export function BudgetList({
             role="dialog"
             aria-modal="true"
             aria-labelledby="budget-modal-title"
-            className="my-auto w-full max-w-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
+            className="my-auto w-full max-w-lg rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
           >
             <div className="mb-6 flex items-start justify-between">
               <div>
@@ -583,7 +585,7 @@ export function BudgetList({
                 aria-label="Close budget form"
                 className="text-xl text-[var(--text-muted)] hover:text-white disabled:opacity-50"
               >
-                Ã—
+                ×
               </button>
             </div>
 
@@ -658,7 +660,7 @@ export function BudgetList({
                       name="currency"
                       required
                       defaultValue={
-                        editingBudget?.currency ?? currencies[0] ?? "IDR"
+                        editingBudget?.currency ?? preferredCurrency ?? currencies[0] ?? "IDR"
                       }
                       className="w-full border border-[var(--border)] bg-[var(--background)] px-3 py-3 text-sm outline-none focus:border-[var(--primary)]"
                     >
@@ -745,7 +747,7 @@ export function BudgetList({
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-budget-title"
-            className="w-full max-w-md border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
+            className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
           >
             <div className="mb-5">
               <h3 id="delete-budget-title" className="text-lg font-semibold">

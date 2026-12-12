@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { TransactionList } from "@/components/transactions/transaction-list";
+import { PageLoading } from "@/components/layout/page-loading";
 
 type Account = {
   id: string;
@@ -90,13 +91,7 @@ async function TransactionsContent() {
 export default function TransactionsPage() {
   return (
     <Suspense
-      fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[var(--background)]">
-          <p className="text-sm text-[var(--text-secondary)]">
-            Loading transactions...
-          </p>
-        </main>
-      }
+      fallback={<PageLoading label="Loading transactions..." />}
     >
       <TransactionsContent />
     </Suspense>

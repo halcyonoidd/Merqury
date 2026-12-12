@@ -161,7 +161,7 @@ export function TransactionList({
         </section>
 
         <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
             <p className="text-xs text-[var(--text-secondary)]">
               Total Income · All time
             </p>
@@ -170,7 +170,7 @@ export function TransactionList({
             </p>
           </div>
 
-          <div className="border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
             <p className="text-xs text-[var(--text-secondary)]">
               Total Expenses · All time
             </p>

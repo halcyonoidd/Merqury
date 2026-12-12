@@ -3,6 +3,9 @@ import { NextRequest, NextResponse } from "next/server";
 
 const ACCESS_COOKIE = "finora_access_token";
 const ACCESS_COOKIE_MAX_AGE = 15 * 60;
+const PREFERENCE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+const APPEARANCE_COOKIE = "finora_appearance_theme";
+const CURRENCY_COOKIE = "finora_preferred_currency";
 
 type AuthUser = {
   id: string;
@@ -10,6 +13,7 @@ type AuthUser = {
   email: string;
   preferredCurrency: string;
   locale: string | null;
+  appearanceTheme: "dark" | "light" | "system";
   createdAt: string;
 };
 
@@ -94,6 +98,20 @@ export async function forwardAuthentication(
       path: "/",
       maxAge: ACCESS_COOKIE_MAX_AGE,
     });
+    if (isAppearanceTheme(result.user.appearanceTheme)) {
+      responseWithSession.cookies.set(
+        APPEARANCE_COOKIE,
+        result.user.appearanceTheme,
+        preferenceCookieOptions(),
+      );
+    }
+    if (isPreferredCurrency(result.user.preferredCurrency)) {
+      responseWithSession.cookies.set(
+        CURRENCY_COOKIE,
+        result.user.preferredCurrency,
+        preferenceCookieOptions(),
+      );
+    }
     responseWithSession.headers.set("Cache-Control", "no-store");
     return responseWithSession;
   } catch {
@@ -102,6 +120,26 @@ export async function forwardAuthentication(
       { status: 503 },
     );
   }
+}
+
+export function isAppearanceTheme(
+  value: unknown,
+): value is "dark" | "light" | "system" {
+  return value === "dark" || value === "light" || value === "system";
+}
+
+export function isPreferredCurrency(value: unknown): value is "IDR" | "USD" {
+  return value === "IDR" || value === "USD";
+}
+
+export function preferenceCookieOptions() {
+  return {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax" as const,
+    path: "/",
+    maxAge: PREFERENCE_COOKIE_MAX_AGE,
+  };
 }
 
 export async function getAuthenticatedUser() {

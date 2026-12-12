@@ -11,7 +11,7 @@ import {
   Tag,
 } from "lucide-react";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/layout/app-shell";
 
@@ -91,10 +91,6 @@ export function CategoryList({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    setCategories(initialCategories);
-  }, [initialCategories]);
 
   const filteredCategories = useMemo(() => {
     if (filter === "ALL") return categories;
@@ -281,7 +277,7 @@ export function CategoryList({
 
         {/* SUMMARY */}
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
             <p className="text-xs text-[var(--text-secondary)]">
               Total Categories
             </p>
@@ -295,7 +291,7 @@ export function CategoryList({
             </p>
           </div>
 
-          <div className="border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
             <p className="text-xs text-[var(--text-secondary)]">
               Income Categories
             </p>
@@ -309,7 +305,7 @@ export function CategoryList({
             </p>
           </div>
 
-          <div className="border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
             <p className="text-xs text-[var(--text-secondary)]">
               Expense Categories
             </p>

@@ -338,7 +338,7 @@ export function TransactionForm({
             <button
               type="submit"
               disabled={loading || accounts.length === 0}
-              className="h-10 bg-[var(--primary)] px-5 text-sm font-semibold text-[#06251b] hover:bg-[var(--primary-hover)] disabled:opacity-60"
+              className="h-10 bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)] disabled:opacity-60"
             >
               {loading ? "Saving..." : "Save transaction"}
             </button>

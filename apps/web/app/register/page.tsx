@@ -7,6 +7,7 @@ import { AuthFrame } from "@/components/auth/auth-frame";
 import { RegisterForm } from "./register-form";
 import { getAuthenticatedUser } from "@/lib/authentication";
 import Link from "next/link";
+import { PageLoading } from "@/components/layout/page-loading";
 
 export const metadata: Metadata = {
   title: "Create account",
@@ -41,11 +42,7 @@ async function RegisterPageContent() {
 export default function RegisterPage() {
   return (
     <Suspense
-      fallback={
-        <main className="flex min-h-screen items-center justify-center text-sm text-[var(--text-muted)]">
-          Loading registration...
-        </main>
-      }
+      fallback={<PageLoading label="Loading registration..." />}
     >
       <RegisterPageContent />
     </Suspense>

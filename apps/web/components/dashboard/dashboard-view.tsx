@@ -81,7 +81,7 @@ export function DashboardView({
         </section>
 
         {data.currencies.length === 0 ? (
-          <section className="border border-[var(--border)] bg-[var(--surface)] p-8">
+          <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm sm:p-8">
             <h3 className="font-medium">No financial data yet</h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
               Create your first account and transaction to see
@@ -97,7 +97,7 @@ export function DashboardView({
                 </p>
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                  <div className="border border-[var(--border)] bg-[var(--surface)] p-5">
+                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
                     <p className="text-xs text-[var(--text-secondary)]">
                       Total Balance
                     </p>
@@ -111,7 +111,7 @@ export function DashboardView({
                     </p>
                   </div>
 
-                  <div className="border border-[var(--border)] bg-[var(--surface)] p-5">
+                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
                     <p className="text-xs text-[var(--text-secondary)]">
                       Monthly Income
                     </p>
@@ -125,7 +125,7 @@ export function DashboardView({
                     </p>
                   </div>
 
-                  <div className="border border-[var(--border)] bg-[var(--surface)] p-5">
+                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
                     <p className="text-xs text-[var(--text-secondary)]">
                       Monthly Expenses
                     </p>

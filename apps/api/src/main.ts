@@ -28,4 +28,4 @@ async function bootstrap() {
   console.log(`Finora API running on port ${port}`);
 }
 
-bootstrap();
+void bootstrap();

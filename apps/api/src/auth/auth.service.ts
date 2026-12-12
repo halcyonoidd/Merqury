@@ -1,6 +1,8 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
+  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 
@@ -10,6 +12,7 @@ import * as argon2 from 'argon2';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { ChangePasswordDto } from './dto/change-password.dto.js';
 
 @Injectable()
 export class AuthService {
@@ -69,6 +72,7 @@ export class AuthService {
         email: user.email,
         preferredCurrency: user.preferredCurrency,
         locale: user.locale,
+        appearanceTheme: user.appearanceTheme,
         createdAt: user.createdAt,
       },
     };
@@ -108,6 +112,7 @@ export class AuthService {
         email: user.email,
         preferredCurrency: user.preferredCurrency,
         locale: user.locale,
+        appearanceTheme: user.appearanceTheme,
         createdAt: user.createdAt,
       },
     };
@@ -122,6 +127,7 @@ export class AuthService {
         email: true,
         preferredCurrency: true,
         locale: true,
+        appearanceTheme: true,
         emailVerifiedAt: true,
         createdAt: true,
       },
@@ -132,5 +138,40 @@ export class AuthService {
     }
 
     return user;
+  }
+
+  async changePassword(userId: string, dto: ChangePasswordDto) {
+    if (dto.currentPassword === dto.newPassword) {
+      throw new BadRequestException(
+        'The new password must be different from the current password',
+      );
+    }
+
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true, passwordHash: true },
+    });
+
+    if (!user) throw new NotFoundException('User not found');
+
+    const currentPasswordMatches = await argon2.verify(
+      user.passwordHash,
+      dto.currentPassword,
+    );
+    if (!currentPasswordMatches) {
+      throw new UnauthorizedException('Current password is incorrect');
+    }
+
+    const passwordHash = await argon2.hash(dto.newPassword, {
+      type: argon2.argon2id,
+    });
+
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { passwordHash },
+      select: { id: true },
+    });
+
+    return { message: 'Password updated successfully' };
   }
 }

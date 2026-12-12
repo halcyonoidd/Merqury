@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { DashboardView } from "@/components/dashboard/dashboard-view";
+import { PageLoading } from "@/components/layout/page-loading";
 
 async function DashboardContent() {
   const cookieStore = await cookies();
@@ -42,13 +43,7 @@ async function DashboardContent() {
 export default function DashboardPage() {
   return (
     <Suspense
-      fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[var(--background)]">
-          <p className="text-sm text-[var(--text-secondary)]">
-            Loading your financial overview...
-          </p>
-        </main>
-      }
+      fallback={<PageLoading label="Loading your financial overview..." />}
     >
       <DashboardContent />
     </Suspense>

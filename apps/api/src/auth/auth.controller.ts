@@ -16,6 +16,7 @@ import type { AuthenticatedRequest } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { ChangePasswordDto } from './dto/change-password.dto.js';
 
 @Controller('auth')
 export class AuthController {
@@ -37,6 +38,15 @@ export class AuthController {
   async getProfile(@Req() req: AuthenticatedRequest) {
     return this.authService.getProfile(req.user.sub);
   }
-  
+
+  @Post('change-password')
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(HttpStatus.OK)
+  async changePassword(
+    @Req() req: AuthenticatedRequest,
+    @Body() dto: ChangePasswordDto,
+  ) {
+    return this.authService.changePassword(req.user.sub, dto);
+  }
 }
 

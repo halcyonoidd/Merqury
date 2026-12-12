@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/layout/app-shell";
 
@@ -46,8 +46,10 @@ function formatAccountType(type: string) {
 
 export function AccountList({
   accounts: initialAccounts,
+  preferredCurrency,
 }: {
   accounts: Account[];
+  preferredCurrency: "IDR" | "USD";
 }) {
   const router = useRouter();
 
@@ -61,10 +63,6 @@ export function AccountList({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isArchiving, setIsArchiving] = useState(false);
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    setAccounts(initialAccounts);
-  }, [initialAccounts]);
 
   const groupedBalances = accounts.reduce<Record<string, number>>(
     (result, account) => {
@@ -298,7 +296,7 @@ export function AccountList({
 
         {/* ACCOUNT SUMMARY */}
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
             <p className="text-xs text-[var(--text-secondary)]">
               Active Accounts
             </p>
@@ -312,7 +310,7 @@ export function AccountList({
             </p>
           </div>
 
-          <div className="border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
             <p className="text-xs text-[var(--text-secondary)]">
               Total Balance
             </p>
@@ -451,7 +449,7 @@ export function AccountList({
             role="dialog"
             aria-modal="true"
             aria-labelledby="archive-account-title"
-            className="w-full max-w-md border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
+            className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
           >
             <div className="mb-5">
               <h3
@@ -532,7 +530,7 @@ export function AccountList({
             role="dialog"
             aria-modal="true"
             aria-labelledby="edit-account-title"
-            className="w-full max-w-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
+            className="w-full max-w-lg rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
           >
             <div className="mb-6 flex items-start justify-between">
               <div>
@@ -706,7 +704,7 @@ export function AccountList({
             role="dialog"
             aria-modal="true"
             aria-labelledby="account-modal-title"
-            className="w-full max-w-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
+            className="w-full max-w-lg rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
           >
             <div className="mb-6 flex items-start justify-between">
               <div>
@@ -798,7 +796,7 @@ export function AccountList({
                   minLength={3}
                   maxLength={3}
                   pattern="[A-Za-z]{3}"
-                  defaultValue="IDR"
+                  defaultValue={preferredCurrency}
                   placeholder="IDR"
                   className="w-full border border-[var(--border)] bg-[var(--background)] px-3 py-3 text-sm uppercase outline-none focus:border-[var(--primary)]"
                 />

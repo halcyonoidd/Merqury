@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { SavingsGoals } from "@/components/goals/savings-goals";
+import { PageLoading } from "@/components/layout/page-loading";
 
 export const metadata = { title: "Savings Goals" };
 
@@ -31,27 +32,34 @@ async function GoalsContent() {
   const apiUrl = process.env.FINORA_API_URL;
   if (!apiUrl) throw new Error("FINORA_API_URL is not configured.");
 
-  const response = await fetch(apiUrl + "/savings-goals", {
-    headers: { Authorization: "Bearer " + token },
-    cache: "no-store",
-  });
-  if (response.status === 401) redirect("/login");
-  if (!response.ok) throw new Error("Unable to load savings goals.");
+  const headers = { Authorization: "Bearer " + token };
+  const [response, profileResponse] = await Promise.all([
+    fetch(apiUrl + "/savings-goals", { headers, cache: "no-store" }),
+    fetch(apiUrl + "/auth/me", { headers, cache: "no-store" }),
+  ]);
+  if (response.status === 401 || profileResponse.status === 401) {
+    redirect("/login");
+  }
+  if (!response.ok || !profileResponse.ok) {
+    throw new Error("Unable to load savings goals.");
+  }
 
-  const goals = (await response.json()) as SavingsGoal[];
-  return <SavingsGoals initialGoals={goals} />;
+  const [goals, profile] = await Promise.all([
+    response.json() as Promise<SavingsGoal[]>,
+    profileResponse.json() as Promise<{ preferredCurrency: "IDR" | "USD" }>,
+  ]);
+  return (
+    <SavingsGoals
+      initialGoals={goals}
+      preferredCurrency={profile.preferredCurrency}
+    />
+  );
 }
 
 export default function GoalsPage() {
   return (
     <Suspense
-      fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[var(--background)]">
-          <p className="text-sm text-[var(--text-secondary)]">
-            Loading savings goals...
-          </p>
-        </main>
-      }
+      fallback={<PageLoading label="Loading savings goals..." />}
     >
       <GoalsContent />
     </Suspense>

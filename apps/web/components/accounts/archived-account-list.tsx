@@ -132,7 +132,7 @@ export function ArchivedAccountList({
         </section>
 
         {/* SUMMARY */}
-        <section className="border border-[var(--border)] bg-[var(--surface)] p-5">
+        <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
           <p className="text-xs text-[var(--text-secondary)]">
             Archived Accounts
           </p>

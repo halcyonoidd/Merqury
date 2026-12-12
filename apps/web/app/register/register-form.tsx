@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 
 function backendMessage(data: unknown) {
   if (typeof data !== "object" || data === null || !("message" in data)) {
@@ -19,7 +18,6 @@ function backendMessage(data: unknown) {
 }
 
 export function RegisterForm() {
-  const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -183,7 +181,7 @@ export function RegisterForm() {
       <button
         type="submit"
         disabled={loading}
-        className="mt-2 h-11 w-full rounded-md bg-[var(--primary)] px-4 text-sm font-semibold text-[#06251b] transition hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-2 h-11 w-full rounded-md bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-foreground)] transition hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "Creating account..." : "Create account"}
       </button>

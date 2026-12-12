@@ -52,6 +52,17 @@ describe('AppController (e2e)', () => {
     return request(app.getHttpServer()).get('/savings-goals').expect(401);
   });
 
+  it('protects settings with JWT authentication', () => {
+    return request(app.getHttpServer()).get('/settings').expect(401);
+  });
+
+  it('protects password changes with JWT authentication', () => {
+    return request(app.getHttpServer())
+      .post('/auth/change-password')
+      .send({ currentPassword: 'CurrentPass123', newPassword: 'NewPass45678' })
+      .expect(401);
+  });
+
   afterEach(async () => {
     await app.close();
   });

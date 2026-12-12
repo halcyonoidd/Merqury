@@ -48,6 +48,7 @@ model User {
   passwordHash      String    @map("password_hash")
   preferredCurrency String    @default("IDR") @map("preferred_currency")
   locale            String    @default("en")
+  appearanceTheme   String    @default("system") @map("appearance_theme")
   emailVerifiedAt   DateTime? @map("email_verified_at")
   createdAt         DateTime  @default(now()) @map("created_at")
   updatedAt         DateTime  @updatedAt @map("updated_at")

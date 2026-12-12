@@ -15,6 +15,7 @@ describe('AuthService', () => {
     user: {
       findUnique: vi.fn(),
       create: vi.fn(),
+      update: vi.fn(),
     },
   };
   const jwtService = {
@@ -28,6 +29,7 @@ describe('AuthService', () => {
     passwordHash: 'argon2id-hash',
     preferredCurrency: 'USD',
     locale: 'en',
+    appearanceTheme: 'system',
     emailVerifiedAt: null,
     createdAt: new Date('2026-12-12T00:00:00.000Z'),
     updatedAt: new Date('2026-12-12T00:00:00.000Z'),
@@ -78,6 +80,7 @@ describe('AuthService', () => {
         name: 'Finora User',
         email: 'user@example.com',
         preferredCurrency: 'USD',
+        appearanceTheme: 'system',
       },
     });
     expect(result.user).not.toHaveProperty('passwordHash');
@@ -111,5 +114,53 @@ describe('AuthService', () => {
       }),
     ).rejects.toBeInstanceOf(ConflictException);
     expect(jwtService.signAsync).not.toHaveBeenCalled();
+  });
+
+  it('changes a password only after verifying the current password and uses Argon2id', async () => {
+    prisma.user.findUnique.mockResolvedValue({
+      id: 'user-1',
+      passwordHash: 'current-hash',
+    });
+    prisma.user.update.mockResolvedValue({ id: 'user-1' });
+    vi.mocked(argon2.verify).mockResolvedValue(true);
+    vi.mocked(argon2.hash).mockResolvedValue('new-argon2id-hash');
+
+    await expect(
+      service.changePassword('user-1', {
+        currentPassword: 'CurrentPass123',
+        newPassword: 'DifferentPass456',
+      }),
+    ).resolves.toEqual({ message: 'Password updated successfully' });
+
+    expect(argon2.verify).toHaveBeenCalledWith(
+      'current-hash',
+      'CurrentPass123',
+    );
+    expect(argon2.hash).toHaveBeenCalledWith('DifferentPass456', {
+      type: argon2.argon2id,
+    });
+    expect(prisma.user.update).toHaveBeenCalledWith({
+      where: { id: 'user-1' },
+      data: { passwordHash: 'new-argon2id-hash' },
+      select: { id: true },
+    });
+  });
+
+  it('does not update a password when the current password is incorrect', async () => {
+    prisma.user.findUnique.mockResolvedValue({
+      id: 'user-1',
+      passwordHash: 'current-hash',
+    });
+    vi.mocked(argon2.verify).mockResolvedValue(false);
+
+    await expect(
+      service.changePassword('user-1', {
+        currentPassword: 'WrongPass123',
+        newPassword: 'DifferentPass456',
+      }),
+    ).rejects.toMatchObject({ status: 401 });
+
+    expect(argon2.hash).not.toHaveBeenCalled();
+    expect(prisma.user.update).not.toHaveBeenCalled();
   });
 });

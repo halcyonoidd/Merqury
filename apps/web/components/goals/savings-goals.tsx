@@ -100,8 +100,10 @@ function closeOnBackdrop(
 
 export function SavingsGoals({
   initialGoals,
+  preferredCurrency,
 }: {
   initialGoals: SavingsGoal[];
+  preferredCurrency: "IDR" | "USD";
 }) {
   const [goals, setGoals] = useState(initialGoals);
   const [filter, setFilter] = useState<Filter>("ALL");
@@ -302,7 +304,7 @@ export function SavingsGoals({
               return (
                 <article
                   key={currency}
-                  className="border border-[var(--border)] bg-[var(--surface)] p-5"
+                  className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
@@ -330,7 +332,7 @@ export function SavingsGoals({
                     aria-valuenow={Math.min(100, Math.round(progress))}
                   >
                     <div
-                      className="h-full bg-[var(--primary)] transition-all"
+                      className="h-full bg-[var(--primary)] transition-[width] duration-300 motion-reduce:transition-none"
                       style={{ width: Math.min(100, progress) + "%" }}
                     />
                   </div>
@@ -414,7 +416,7 @@ export function SavingsGoals({
                 return (
                   <article
                     key={goal.id}
-                    className="border border-[var(--border)] bg-[var(--surface)] p-5 transition hover:border-[var(--primary)]/50"
+                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm transition-colors hover:border-[var(--primary)]/50"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <button
@@ -482,7 +484,7 @@ export function SavingsGoals({
                       aria-valuenow={Math.round(progress)}
                     >
                       <div
-                        className="h-full bg-[var(--primary)] transition-all"
+                        className="h-full bg-[var(--primary)] transition-[width] duration-300 motion-reduce:transition-none"
                         style={{ width: progress + "%" }}
                       />
                     </div>
@@ -511,6 +513,7 @@ export function SavingsGoals({
       {isFormOpen && (
         <GoalForm
           goal={editingGoal}
+          preferredCurrency={preferredCurrency}
           error={formError}
           setError={setFormError}
           saving={isSaving}
@@ -547,13 +550,13 @@ export function SavingsGoals({
             role="dialog"
             aria-modal="true"
             aria-labelledby="archive-goal-title"
-            className="w-full max-w-md border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
+            className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
           >
             <h3 id="archive-goal-title" className="text-lg font-semibold">
               Archive this goal?
             </h3>
             <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-              â€œ{archiveGoal.name}â€ will move to your archived goals. Its
+              “{archiveGoal.name}” will move to your archived goals. Its
               saved balance and contribution history will remain available.
             </p>
             {pageError && (
@@ -591,6 +594,7 @@ export function SavingsGoals({
 
 function GoalForm({
   goal,
+  preferredCurrency,
   error,
   setError,
   saving,
@@ -598,6 +602,7 @@ function GoalForm({
   onSubmit,
 }: {
   goal: SavingsGoal | null;
+  preferredCurrency: "IDR" | "USD";
   error: string;
   setError: (error: string) => void;
   saving: boolean;
@@ -613,7 +618,7 @@ function GoalForm({
         role="dialog"
         aria-modal="true"
         aria-labelledby="goal-form-title"
-        className="max-h-[92vh] w-full max-w-xl overflow-y-auto border border-[var(--border)] bg-[var(--surface)] shadow-2xl"
+        className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl"
       >
         <div className="flex items-start justify-between border-b border-[var(--border)] p-6">
           <div>
@@ -712,7 +717,7 @@ function GoalForm({
                 maxLength={3}
                 minLength={3}
                 pattern="[A-Za-z]{3}"
-                defaultValue={goal?.currency ?? "IDR"}
+                defaultValue={goal?.currency ?? preferredCurrency}
                 className="w-full border border-[var(--border)] bg-[var(--background)] px-3 py-3 text-sm uppercase outline-none focus:border-[var(--primary)]"
               />
             </div>
@@ -1128,7 +1133,7 @@ function GoalDetails({
                               : "text-[var(--danger)]")
                           }
                         >
-                          {isContribution ? "+" : "âˆ’"}
+                          {isContribution ? "+" : "−"}
                           {formatMoney(entry.amount, entry.currency)}
                         </span>
                       </div>

@@ -11,6 +11,7 @@ const user = {
   email: "user@example.com",
   preferredCurrency: "IDR",
   locale: "en",
+  appearanceTheme: "system",
   createdAt: "2026-12-12T00:00:00.000Z",
 };
 
@@ -66,6 +67,8 @@ describe("authentication routes", () => {
     expect(setCookie).toContain("SameSite=lax");
     expect(setCookie).toContain("Path=/");
     expect(setCookie).toContain("Max-Age=900");
+    expect(setCookie).toContain("finora_appearance_theme=system");
+    expect(setCookie).toContain("finora_preferred_currency=IDR");
   });
 
   it("returns duplicate email conflicts without setting a session cookie", async () => {

@@ -252,7 +252,7 @@ export function EditTransactionForm({
             <button
               type="submit"
               disabled={loading}
-              className="h-10 bg-[var(--primary)] px-5 text-sm font-semibold text-[#06251b] disabled:opacity-60"
+              className="h-10 bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-foreground)] disabled:opacity-60"
             >
               {loading ? "Saving..." : "Save changes"}
             </button>

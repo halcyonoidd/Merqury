@@ -1,78 +1,70 @@
 import Link from "next/link";
+import { primaryNavigation, manageNavigation } from "./navigation";
 
-const navigation = [
-  { label: "Overview", href: "/", active: "overview" },
-  { label: "Transactions", href: "/transactions", active: "transactions" },
-  { label: "Budgets", href: "/budgets", active: "budgets" },
-  { label: "Savings Goals", href: "/goals", active: "goals" },
-  { label: "Accounts", href: "/accounts", active: "accounts" },
-  {
-    label: "Archived Accounts",
-    href: "/accounts/archived",
-    active: "archived-accounts",
-  },
-  { label: "Categories", href: "/categories", active: "categories" },
-];
-
-const secondaryNavigation = [{ label: "Reports" }, { label: "Settings" }];
-
-export function Sidebar({
-  currentPage = "overview",
+function NavigationLinks({
+  currentPage,
+  items,
 }: {
-  currentPage?: string;
+  currentPage: string;
+  items: typeof primaryNavigation;
 }) {
   return (
-    <aside className="flex min-h-screen w-[248px] shrink-0 flex-col border-r border-[var(--border)] bg-[var(--sidebar)]">
-      <div className="flex h-[72px] items-center border-b border-[var(--border)] px-7">
+    <nav className="space-y-1" aria-label="Workspace navigation">
+      {items.map((item) => {
+        const isActive = item.active === currentPage;
+        const Icon = item.icon;
+
+        return (
+          <Link
+            key={item.active}
+            href={item.href}
+            aria-current={isActive ? "page" : undefined}
+            className={`group flex items-center gap-3 rounded-lg border px-3 py-2.5 text-[13px] font-medium transition-colors focus-visible:outline-offset-2 ${
+              isActive
+                ? "border-[var(--border-subtle)] bg-[var(--surface-raised)] text-[var(--text-primary)] shadow-sm"
+                : "border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <Icon
+              size={16}
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className={
+                isActive
+                  ? "text-[var(--primary)]"
+                  : "text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-secondary)]"
+              }
+            />
+            <span>{item.label}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function Sidebar({ currentPage = "overview" }: { currentPage?: string }) {
+  return (
+    <aside className="hidden h-dvh w-[248px] shrink-0 flex-col border-r border-[var(--border)] bg-[var(--sidebar)] lg:flex">
+      <div className="flex h-[76px] shrink-0 items-center border-b border-[var(--border)] px-7">
         <Link href="/" className="text-[19px] font-semibold tracking-[-0.7px]">
           finora<span className="text-[var(--primary)]">.</span>
         </Link>
       </div>
 
-      <div className="flex-1 px-4 py-8">
+      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-6">
         <p className="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[1.5px] text-[var(--text-muted)]">
           Workspace
         </p>
+        <NavigationLinks currentPage={currentPage} items={primaryNavigation} />
 
-        <nav className="space-y-1">
-          {navigation.map((item) => {
-            const isActive = item.active === currentPage;
-
-            return (
-              <Link
-                key={item.label}
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                className={`block rounded-md border px-3 py-2.5 text-[13px] font-medium transition ${
-                  isActive
-                    ? "border-[var(--border-subtle)] bg-[var(--surface-raised)] text-white"
-                    : "border-transparent text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <p className="mb-3 mt-10 px-3 text-[10px] font-semibold uppercase tracking-[1.5px] text-[var(--text-muted)]">
+        <p className="mb-3 mt-9 px-3 text-[10px] font-semibold uppercase tracking-[1.5px] text-[var(--text-muted)]">
           Manage
         </p>
-
-        <nav className="space-y-1">
-          {secondaryNavigation.map((item) => (
-            <div
-              key={item.label}
-              aria-disabled="true"
-              className="cursor-default rounded-md px-3 py-2.5 text-[13px] text-[var(--text-muted)]"
-            >
-              {item.label}
-            </div>
-          ))}
-        </nav>
+        <NavigationLinks currentPage={currentPage} items={manageNavigation} />
       </div>
 
-      <div className="border-t border-[var(--border)] px-6 py-5">
+      <div className="shrink-0 border-t border-[var(--border)] px-6 py-5">
         <p className="text-xs font-medium text-[var(--text-secondary)]">
           Personal Workspace
         </p>

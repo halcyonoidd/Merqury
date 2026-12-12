@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { CategoryList } from "@/components/categories/category-list";
+import { PageLoading } from "@/components/layout/page-loading";
 
 type Category = {
   id: string;
@@ -52,17 +53,22 @@ async function CategoriesContent() {
 
   const categories: Category[] = await response.json();
 
-  return <CategoryList categories={categories} />;
+  return (
+    <CategoryList
+      key={categories
+        .map((category) =>
+          [category.id, category.updatedAt, category.name].join(":"),
+        )
+        .join("|")}
+      categories={categories}
+    />
+  );
 }
 
 export default function CategoriesPage() {
   return (
     <Suspense
-      fallback={
-        <div className="p-8 text-sm text-[var(--text-muted)]">
-          Loading categories...
-        </div>
-      }
+      fallback={<PageLoading label="Loading categories..." />}
     >
       <CategoriesContent />
     </Suspense>
