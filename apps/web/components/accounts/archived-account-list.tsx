@@ -240,7 +240,7 @@ export function ArchivedAccountList({
       {/* RESTORE CONFIRMATION MODAL */}
       {restoringAccount && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4"
           onMouseDown={(event) => {
             if (
               event.target === event.currentTarget &&
@@ -255,7 +255,7 @@ export function ArchivedAccountList({
             role="dialog"
             aria-modal="true"
             aria-labelledby="restore-account-title"
-            className="w-full max-w-md border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
+            className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto border border-[var(--border)] bg-[var(--surface)] p-4 shadow-2xl sm:p-6"
           >
             <div className="mb-5">
               <h3

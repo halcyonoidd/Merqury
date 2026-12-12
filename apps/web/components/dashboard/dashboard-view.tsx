@@ -164,7 +164,9 @@ export function DashboardView({
         <section className="grid grid-cols-1 gap-8 xl:grid-cols-5">
           <div className="xl:col-span-2">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-sm font-semibold">Your Accounts</h3>
+              <h3 className="text-base font-semibold tracking-[-0.25px] sm:text-lg">
+                Your Accounts
+              </h3>
               <span className="text-xs text-[var(--text-muted)]">
                 {data.accounts.length} accounts
               </span>
@@ -201,7 +203,7 @@ export function DashboardView({
 
           <div className="xl:col-span-3">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-sm font-semibold">
+              <h3 className="text-base font-semibold tracking-[-0.25px] sm:text-lg">
                 Recent Transactions
               </h3>
 

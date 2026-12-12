@@ -129,12 +129,12 @@ export function EditTransactionForm({
     "block text-xs font-medium text-[var(--text-secondary)]";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4">
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="edit-transaction-title"
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto border border-[var(--border)] bg-[var(--surface)] p-6"
+        className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6"
       >
         <div className="flex items-start justify-between">
           <div>

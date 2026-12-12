@@ -541,7 +541,7 @@ export function SavingsGoals({
       )}
       {archiveGoal && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-black/70 p-4"
           onMouseDown={(event) =>
             closeOnBackdrop(event, () => !isArchiving && setArchiveGoal(null))
           }
@@ -550,7 +550,7 @@ export function SavingsGoals({
             role="dialog"
             aria-modal="true"
             aria-labelledby="archive-goal-title"
-            className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
+            className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-2xl sm:p-6"
           >
             <h3 id="archive-goal-title" className="text-lg font-semibold">
               Archive this goal?
@@ -611,14 +611,14 @@ function GoalForm({
 }) {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4"
       onMouseDown={(event) => closeOnBackdrop(event, onClose)}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="goal-form-title"
-        className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl"
+        className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl"
       >
         <div className="flex items-start justify-between border-b border-[var(--border)] p-6">
           <div>

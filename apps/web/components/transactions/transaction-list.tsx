@@ -233,7 +233,7 @@ export function TransactionList({
             })}
           </div>
 
-          <div className="mt-2 overflow-x-auto">
+          <div className="mt-2 hidden overflow-x-auto xl:block">
             <table className="w-full min-w-[900px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-[var(--border)] text-[10px] font-semibold uppercase tracking-[1px] text-[var(--text-muted)]">
@@ -311,6 +311,74 @@ export function TransactionList({
                 <p className="text-sm font-medium">
                   No transactions found
                 </p>
+                <p className="mt-2 text-xs text-[var(--text-muted)]">
+                  Try another search term or transaction filter.
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-2 divide-y divide-[var(--border)] border-y border-[var(--border)] xl:hidden">
+            {filteredTransactions.map((transaction) => {
+              const isIncome = transaction.type === "INCOME";
+              const isTransfer = transaction.type === "TRANSFER";
+
+              return (
+                <article key={transaction.id} className="py-4">
+                  <div className="flex min-w-0 items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="break-words text-sm font-medium">
+                        {transaction.description ||
+                          getTransactionLabel(transaction.type)}
+                      </p>
+                      <p className="mt-1 text-xs text-[var(--text-muted)]">
+                        {transaction.category?.name ??
+                          getTransactionLabel(transaction.type)}
+                      </p>
+                    </div>
+                    <p
+                      className={`shrink-0 text-right text-sm font-semibold tabular-nums ${
+                        isIncome
+                          ? "text-[var(--success)]"
+                          : "text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {isIncome ? "+" : isTransfer ? "↔ " : "−"}
+                      {formatMoney(transaction.amount, transaction.currency)}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 flex min-w-0 items-end justify-between gap-3">
+                    <div className="min-w-0 space-y-1 text-xs">
+                      <p className="break-words text-[var(--text-secondary)]">
+                        {transaction.account.name}
+                        {isTransfer && transaction.destinationAccount && (
+                          <>
+                            <span className="px-1 text-[var(--text-muted)]">
+                              →
+                            </span>
+                            {transaction.destinationAccount.name}
+                          </>
+                        )}
+                      </p>
+                      <p className="text-[var(--text-muted)]">
+                        {formatDate(transaction.occurredAt)}
+                      </p>
+                    </div>
+                    <div className="shrink-0">
+                      <TransactionActions
+                        transaction={transaction}
+                        categories={categories}
+                      />
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+
+            {filteredTransactions.length === 0 && (
+              <div className="py-12 text-center">
+                <p className="text-sm font-medium">No transactions found</p>
                 <p className="mt-2 text-xs text-[var(--text-muted)]">
                   Try another search term or transaction filter.
                 </p>

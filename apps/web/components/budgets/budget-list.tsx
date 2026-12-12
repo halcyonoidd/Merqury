@@ -567,7 +567,7 @@ export function BudgetList({
             role="dialog"
             aria-modal="true"
             aria-labelledby="budget-modal-title"
-            className="my-auto w-full max-w-lg rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
+            className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-2xl sm:p-6"
           >
             <div className="mb-6 flex items-start justify-between">
               <div>
@@ -735,7 +735,7 @@ export function BudgetList({
 
       {deletingBudget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget && !isDeleting) {
               setDeletingBudget(null);
@@ -747,7 +747,7 @@ export function BudgetList({
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-budget-title"
-            className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl"
+            className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-2xl sm:p-6"
           >
             <div className="mb-5">
               <h3 id="delete-budget-title" className="text-lg font-semibold">
